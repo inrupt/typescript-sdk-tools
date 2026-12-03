@@ -20,7 +20,7 @@
 
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import type { ISessionInfo } from "@inrupt/solid-client-authn-browser";
 import {
   login,
