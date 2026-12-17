@@ -50,7 +50,7 @@
   },
   "devDependencies": {
     "@inrupt/eslint-config-base": "file:./packages/eslint-config/",
-    "@next/eslint-plugin-next": "^16.5.0",
+    "@next/eslint-plugin-next": "^16.5.1",
     "@playwright/test": "^1.65.2",
     "@types/react": "^19.3.3",
     "eslint": "^9.28.0",
