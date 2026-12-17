@@ -12,6 +12,26 @@ jobs:
       build: true
 
   build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: npm
+          registry-url: "https://registry.npmjs.org"
+      - run: npm ci --workspaces
+      # Running top-level ci should happen after workspaces level, running these
+      # the other way around results in top-level dependencies (namely, lerna)
+      # not being installed.
+      - run: npm ci
+      - run: npm run build
+
+  e2e-browser:
+    # Runs against production ESS with test-account credentials. The
+    # environment only allows main and the merge queue, so these credentials
+    # are never available to pull-request code before review.
+    if: ${{ github.event_name == 'merge_group' }}
     runs-on: ${{ matrix.os }}
     environment:
       name: ${{ matrix.environment-name }}
@@ -28,16 +48,10 @@ jobs:
           cache: npm
           registry-url: "https://registry.npmjs.org"
       - run: npm ci --workspaces
-      # Running top-level ci should happen after workspaces level, running these
-      # the other way around results in top-level dependencies (namely, lerna)
-      # not being installed.
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps
       - # Dependabot cannot access secrets, so it doesn't have a token to authenticate to ESS.
-        # We want jobs in this workflow to be gating PRs, so the whole matrix must
-        # run even for dependabot so that the matrixed jobs are skipped, instead
-        # of the whole pipeline.
         if: ${{ github.actor != 'dependabot[bot]' }}
         run: npm run test:e2e:browser
         env:
@@ -60,10 +74,11 @@ jobs:
     needs:
       - lint
       - build
+      - e2e-browser
     runs-on: ubuntu-latest
     steps:
       - name: Decide whether the needed jobs succeeded or failed
         uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # release/v1
         with:
-          allowed-skips: build
+          allowed-skips: e2e-browser
           jobs: ${{ toJSON(needs) }}
