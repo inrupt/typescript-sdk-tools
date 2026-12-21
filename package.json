@@ -54,6 +54,6 @@
     "@playwright/test": "^1.66.1",
     "@types/react": "^19.3.4",
     "eslint": "^9.28.0",
-    "next": "^16.5.1"
+    "next": "^16.5.3"
   }
 }
