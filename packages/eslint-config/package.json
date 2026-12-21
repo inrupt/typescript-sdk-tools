@@ -39,7 +39,7 @@
     "globals": "^17.15.0",
     "jest": ">=30.5.2",
     "prettier": ">=3.10.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.76.0"
   },
   "peerDependencies": {
     "@rushstack/eslint-patch": ">=1.1.4",
