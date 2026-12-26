@@ -10,10 +10,18 @@ updates:
     versioning-strategy: increase
     open-pull-requests-limit: 10
     groups:
+      # Minor and patch updates come in one weekly PR per group; each major
+      # stays a PR of its own so a person reviews it.
       external-types:
         patterns:
           - "@types/*"
+        update-types: ["minor", "patch"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types: ["minor", "patch"]
